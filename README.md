@@ -1,6 +1,9 @@
 # iridescent-dither
 Video filter dithering + gradients
 
+<img width="487" height="645" alt="Iridescent Dither Screenshot" src="https://github.com/user-attachments/assets/dbd6ae01-3489-4abf-8aca-6f88821dd5b4" />
+
+
 # iridescent-dither
 
 Un filtre vidéo en ligne de commande qui applique un rendu **dithering + gradient de couleur iridescent/pétrole** à n'importe quelle vidéo — de façon identique et reproductible sur tous vos exports.
