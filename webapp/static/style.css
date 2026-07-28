@@ -1,0 +1,404 @@
+:root {
+  --bg: #07070f;
+  --surface: #0d1420;
+  --surface-2: #121b2c;
+  --border: #23324a;
+
+  --petrol: #0a3244;
+  --teal: #14606f;
+  --violet: #5b4ab0;
+  --magenta: #c23f9e;
+  --gold: #e8935f;
+  --cream: #f4e6cd;
+
+  --text: #eae6f2;
+  --text-dim: #9aa3c0;
+
+  --iridescent: linear-gradient(115deg, var(--petrol) 0%, var(--teal) 28%, var(--violet) 52%, var(--magenta) 75%, var(--gold) 100%);
+
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100%;
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Grain / film texture over the whole page, echoes the dither aesthetic */
+.film {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image:
+    radial-gradient(circle at 1px 1px, #fff 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 64px 24px 40px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin: 0 0 14px;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(36px, 7vw, 54px);
+  margin: 0 0 14px;
+  background: var(--iridescent);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen 14s ease-in-out infinite;
+}
+
+.tagline {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-dim);
+  max-width: 44ch;
+  margin: 0 auto;
+}
+
+@keyframes sheen {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------- Panels ---------- */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 20px;
+}
+
+/* ---------- Dropzone (signature element) ---------- */
+.dropzone {
+  display: block;
+  cursor: pointer;
+  border-radius: calc(var(--radius) - 4px);
+  padding: 3px;
+  background: var(--iridescent);
+  background-size: 220% 220%;
+  animation: sheen 10s ease-in-out infinite;
+}
+
+.dropzone-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 44px 24px;
+  border-radius: calc(var(--radius) - 6px);
+  background: var(--bg);
+  text-align: center;
+  transition: background 0.2s ease;
+}
+
+.dropzone:hover .dropzone-inner,
+.dropzone.dragover .dropzone-inner {
+  background: #0c0c18;
+}
+
+.dropzone-icon {
+  color: var(--cream);
+  opacity: 0.85;
+}
+
+.dropzone-text {
+  font-size: 15px;
+  color: var(--text);
+}
+
+.dropzone-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 0.03em;
+}
+
+/* ---------- Params ---------- */
+.param-row {
+  margin-bottom: 26px;
+}
+.param-row:last-of-type {
+  margin-bottom: 28px;
+}
+
+.param-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.param-label-row label {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.param-label-row output {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--gold);
+}
+
+.param-hint {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--iridescent);
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 2px solid var(--bg);
+  cursor: pointer;
+  box-shadow: 0 0 0 1px var(--border);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 2px solid var(--bg);
+  cursor: pointer;
+}
+input[type="range"]:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.segmented {
+  display: flex;
+  gap: 8px;
+}
+
+.segment {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.segment:hover {
+  color: var(--text);
+  border-color: var(--violet);
+}
+.segment.active {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: #fff;
+}
+.segment:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 10px;
+  background: var(--iridescent);
+  background-size: 220% 220%;
+  color: #0a0a12;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+.btn-primary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.btn-secondary {
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.btn-secondary:hover {
+  color: var(--text);
+  border-color: var(--violet);
+}
+.btn-secondary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Progress ---------- */
+.progress-status {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--text-dim);
+}
+.progress-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--iridescent);
+  background-size: 220% 220%;
+  animation: sheen 3s ease-in-out infinite;
+  transition: width 0.4s ease;
+}
+.progress-pct {
+  margin: 10px 0 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-dim);
+  text-align: right;
+}
+
+/* ---------- Error ---------- */
+.error-text {
+  margin: 0 0 4px;
+  color: var(--magenta);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ---------- Result ---------- */
+.result-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 20px;
+  margin: 0 0 20px;
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.compare-col video {
+  width: 100%;
+  border-radius: 8px;
+  background: #000;
+  display: block;
+}
+
+.compare-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin: 0 0 8px;
+}
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  text-align: center;
+  margin-top: 32px;
+}
+.footer p {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  opacity: 0.7;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 560px) {
+  .page { padding: 40px 16px 32px; }
+  .compare { grid-template-columns: 1fr; }
+  .panel { padding: 20px; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero h1, .dropzone, .btn-primary, .progress-fill {
+    animation: none !important;
+  }
+}
